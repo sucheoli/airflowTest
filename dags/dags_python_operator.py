@@ -19,4 +19,8 @@ with DAG(
         task_id="py_t1",
         python_callable=select_fruit,
     )
-    py_t1
+    t2 = BashOperator(
+        task_id="t2",
+        bash_command="echo 'Hello World!'",
+    )
+    py_t1 >> t2
