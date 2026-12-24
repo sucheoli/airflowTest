@@ -13,14 +13,14 @@ with DAG(
 ) as dag:
     t1_orange = BashOperator(
         task_id="t1_orange",
-        bash_command= "/opt/airflow/dags/bash_scripts/select_fruit.sh ORANGE",
+        bash_command= "/opt/airflow/plugins/shell/select_fruit.sh ORANGE",
     )
     t2_apple = BashOperator(
         task_id="t2_apple",
-        bash_command= "/opt/airflow/dags/bash_scripts/select_fruit.sh APPLE",
+        bash_command= "/opt/airflow/plugins/shell/select_fruit.sh APPLE",
     )
     t3_banana = BashOperator(
         task_id="t3_banana",
-        bash_command= "/opt/airflow/dags/bash_scripts/select_fruit.sh BANANA",
+        bash_command= "/opt/airflow/plugins/shell/select_fruit.sh BANANA",
     )
     t1_orange >> [t2_apple, t3_banana]
