@@ -6,5 +6,5 @@ elif [ "$FRUIT" = ORANGE ]; then
 elif [ "$FRUIT" = GRAPE ]; then
     echo "포도입니다."
 else
-    echo "과일이 아닙니다."
+    echo "과일이 아닙니다. 그럼 뭡니까?"
 fi
