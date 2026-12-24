@@ -1,8 +1,8 @@
-import airflow
+from airflow import DAG
 import datetime
 import pendulum
 
-from airflow.providers.standard.operators.bash import BashOperator
+from airflow.operators.bash import BashOperator
 
 with DAG(
     dag_id="dags_bash_operator",
@@ -10,8 +10,25 @@ with DAG(
     start_date=pendulum.datetime(2021, 1, 1, tz="Asia/Seoul"),
     catchup=False,
 ) as dag:
-    for i in range(3):
-        task = BashOperator(
-            task_id=f"runme_{i}",
-            bash_command='echo "{{ task_instance_key_str }}" && sleep 1',
-        )
+    bash_t1 = BashOperator(
+        task_id="bash_t1",
+        bash_command="echo 'Hello World!'",
+    )
+    bash_t2 = BashOperator(
+        task_id="bash_t2",
+        bash_command="echo 'Hello Airflow!'",
+    )
+    bash_t3 = BashOperator(
+        task_id="bash_t3",
+        bash_command="echo 'Hello DAG!'",
+    )
+    bash_t4 = BashOperator(
+        task_id="bash_t4",
+        bash_command="echo 'Hello Task!'",
+    )
+    bash_t5 = BashOperator(
+        task_id="bash_t5",
+        bash_command="echo 'Hello Operator!'",
+    )
+    bash_t1 >> [bash_t2, bash_t3] >> bash_t4
+    bash_t5 >> bash_t4
