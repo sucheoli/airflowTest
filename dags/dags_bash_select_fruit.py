@@ -6,7 +6,7 @@ from airflow.operators.bash import BashOperator
 
 
 with DAG(
-    dag_id="dags_conn_test",
+    dag_id="dags_bash_select_fruit",
     schedule="0 0 * * *",
     start_date=pendulum.datetime(2021, 1, 1, tz="Asia/Seoul"),
     catchup=False,
