@@ -11,11 +11,10 @@ with DAG(
     start_date=pendulum.datetime(2026, 12, 24, tz="Asia/Seoul"),
     catchup=False,
 ) as dag:
-    @task(task_id="python_task_1")
-    def regist(name, age, *args):
-        print(f'name: {name}')
-        print(f'age: {age}')
-        print(f'etc: {args}')
+    regist_task = PythonOperator(
+        task_id="regist_task",
+        python_callable=regist,
+        op_args=["홍길동", 20, "서울시", "010-1234-5678"]
+    )
 
-    py_task_1 = regist("홍길동", 30, "서울시", "010-1234-5678")
-    
+    regist_task
