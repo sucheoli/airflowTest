@@ -16,7 +16,7 @@ with DAG(
     )
     bash_t2 = BashOperator(
         task_id="bash_t2",
-        env = {'START_DATE': '{{ data_interval_start }}', 'END_DATE': '{{ data_interval_end }}'},
+        env = {'START_DATE': '{{ data_interval_start | ds}}', 'END_DATE': '{{ data_interval_end | ds}}'},
         bash_command = 'echo "Start date is $START_DATE and End date is $END_DATE."'
     )
     bash_t1 >> bash_t2
