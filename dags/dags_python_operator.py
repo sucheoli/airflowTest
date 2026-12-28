@@ -4,7 +4,7 @@ import pendulum
 import random
 
 from airflow.operators.python import PythonOperator
-from airflow.operators.Bash import BashOperator
+from airflow.operators.bash import BashOperator
 
 with DAG(
     dag_id="dags_python_operator",
