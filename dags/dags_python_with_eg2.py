@@ -9,20 +9,21 @@ with DAG(
     start_date=pendulum.datetime(2021, 1, 1, tz="Asia/Seoul"),
     catchup=False,
 ) as dag:
-    @task(task_id = 'xcom_push_by_return')
+    @task(task_id = 'py_xcom_push_by_return')
     def xcom_push_result(**kwargs):
-        transaction_value = 'status Good'
-        return transaction_value
+        return 'Success'
     
-    @task(task_id='xcom_pull_1')
-    def xcom_pull_1(status, **kwargs):
-        print(status)
-
-    @task(task_id='xcom_pull_2')
-    def xcom_pull_2(**kwargs):
+    @task(task_id='py_xcom_pull_1')
+    def xcom_pull_1(**kwargs):
         ti = kwargs['ti']
-        pull_value = ti.xcom_pull(key = 'return_value', task_ids = 'xcom_push_by_return')
-        print(pull_value)
+        value1 = ti.xcom_pull(task_ids='py_xcom_push_by_return')
+        print('xcom_pull 메서드로 직접 찾은 리턴 값:' + value1)
+
+    @task(task_id='py_xcom_pull_2')
+    def xcom_pull_2(status, **kwargs):
+        print('함수 입력값으로 받은 값' + status)
+
+
         
     py_xcom_push_return = xcom_push_result()
     xcom_pull_2(py_xcom_push_return)
