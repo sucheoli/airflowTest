@@ -39,5 +39,5 @@ with DAG(
         op_kwargs={'selected':'C'}
     )
 
-
+    
     select_random() >> [task_a, task_b, task_c]
