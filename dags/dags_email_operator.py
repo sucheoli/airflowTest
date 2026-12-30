@@ -1,5 +1,5 @@
 from airflow import DAG
-from airflow.operators.email import EmailOperator
+from airflow.providers.smtp.operators.smtp import EmailOperator
 import datetime
 import pendulum
 

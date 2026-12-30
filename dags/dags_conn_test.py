@@ -2,7 +2,7 @@ from airflow import DAG
 import datetime
 import pendulum
 
-from airflow.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
 
 
 with DAG(

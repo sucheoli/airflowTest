@@ -1,6 +1,6 @@
 from airflow import DAG
 import pendulum
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
 from airflow.models import Variable
 
 with DAG(

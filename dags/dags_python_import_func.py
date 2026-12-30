@@ -1,7 +1,7 @@
 from airflow import DAG
 import datetime
 from common.common_func import get_sftp
-from airflow.operators.python import PythonOperator
+from airflow.providers.standard.operators.python import PythonOperator
 import pendulum
 
 with DAG(
