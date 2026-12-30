@@ -1,6 +1,6 @@
 from airflow import DAG
 import pendulum
-from airflow.providers.standard.decorators import task
+from airflow.decorators import task
 
 with DAG(
     dag_id="dags_pythion_task_decorator",
