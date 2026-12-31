@@ -1,5 +1,5 @@
 from airflow import DAG
-from airflow.providers.standard.operators import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
 from airflow.decorators import task
 import pendulum
 
